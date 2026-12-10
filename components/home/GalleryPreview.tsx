@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/ui/GlassCard";
 import type { HomeGalleryPreviewItem } from "@/lib/get-home-photos";
@@ -11,10 +10,7 @@ type GalleryPreviewProps = {
 
 function GalleryPreviewCard({ item }: { item: HomeGalleryPreviewItem }) {
   return (
-    <Link
-      href="/gallery"
-      className="group block overflow-hidden rounded-2xl liquid-glass liquid-glass-card p-2 sm:p-3"
-    >
+    <div className="group block overflow-hidden rounded-2xl liquid-glass liquid-glass-card p-2 sm:p-3">
       <img
         src={item.src}
         alt={item.title}
@@ -25,7 +21,7 @@ function GalleryPreviewCard({ item }: { item: HomeGalleryPreviewItem }) {
       <p className="px-2 pb-2 pt-3 text-sm font-semibold uppercase tracking-widest text-white">
         {item.title}
       </p>
-    </Link>
+    </div>
   );
 }
 
@@ -47,15 +43,6 @@ export function GalleryPreview({ items }: GalleryPreviewProps) {
               <GalleryPreviewCard item={item} />
             </motion.div>
           ))}
-        </div>
-
-        <div className="mt-8 text-center">
-          <Link
-            href="/gallery"
-            className="liquid-glass liquid-glass-btn inline-flex rounded-2xl px-8 py-4 text-sm font-semibold uppercase tracking-widest text-white"
-          >
-            View Gallery
-          </Link>
         </div>
       </div>
     </section>

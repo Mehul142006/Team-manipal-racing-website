@@ -23,7 +23,9 @@ export function getHeroVideo(): string | null {
       .find((filename) => isHeroVideoFile(filename));
 
     if (match) {
-      return `/videos/${match}`;
+      const stat = fs.statSync(path.join(HERO_VIDEO_DIR, match));
+      const version = `${Math.round(stat.mtimeMs)}-${stat.size}`;
+      return `/videos/${match}?v=${version}`;
     }
   } catch {
     /* ignore — fall back to hero image */

@@ -2,10 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { GALLERY_CATEGORIES } from "./data";
 import { getCategoryGradient, type GalleryCategoryId } from "./images";
-import {
-  getCategoryGalleryDir,
-  readCategoryGallery,
-} from "./read-category-gallery";
+import { getCategoryGalleryDir } from "./read-category-gallery";
 import { isGalleryImageFile } from "./gallery-media";
 
 const PHOTOS_DIR = path.join(process.cwd(), "public", "photos");
@@ -104,13 +101,4 @@ export function getHomeGalleryPreviewItems(): HomeGalleryPreviewItem[] {
       aspect: i % 3 === 0 ? "tall" : i % 3 === 1 ? "wide" : "square",
     };
   });
-}
-
-/** Reads all images and videos from public/photos/competition. */
-export function getCompetitionGalleryMedia() {
-  return readCategoryGallery(
-    getCategoryGalleryDir("competition"),
-    "/photos/competition",
-    { includeVideos: true }
-  );
 }

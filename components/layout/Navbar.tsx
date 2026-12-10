@@ -5,10 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { TeamLogo } from "@/components/ui/TeamLogo";
-import { MediaNavDropdown } from "@/components/layout/MediaNavDropdown";
 import { NAV_LINKS } from "@/lib/data";
-
-const MEDIA_INSERT_AFTER_INDEX = NAV_LINKS.findIndex((link) => link.href === "/team");
 
 export function Navbar() {
   const pathname = usePathname();
@@ -92,12 +89,7 @@ export function Navbar() {
           </Link>
 
           <nav className="relative z-[1] hidden items-center gap-0.5 lg:flex">
-            {NAV_LINKS.map((link, index) => (
-              <span key={link.href} className="contents">
-                {renderDesktopLink(link)}
-                {index === MEDIA_INSERT_AFTER_INDEX && <MediaNavDropdown />}
-              </span>
-            ))}
+            {NAV_LINKS.map((link) => renderDesktopLink(link))}
           </nav>
 
           <button
@@ -121,14 +113,7 @@ export function Navbar() {
               className="mobile-nav-panel overflow-hidden border-t border-white/8 bg-[rgba(8,12,18,0.96)] backdrop-blur-xl lg:hidden"
             >
               <nav className="flex flex-col gap-1 px-3 py-3 sm:px-4 sm:py-4">
-                {NAV_LINKS.map((link, index) => (
-                  <span key={link.href} className="contents">
-                    {renderMobileLink(link)}
-                    {index === MEDIA_INSERT_AFTER_INDEX && (
-                      <MediaNavDropdown variant="mobile" onNavigate={() => setMenuOpen(false)} />
-                    )}
-                  </span>
-                ))}
+                {NAV_LINKS.map((link) => renderMobileLink(link))}
               </nav>
             </motion.div>
           )}

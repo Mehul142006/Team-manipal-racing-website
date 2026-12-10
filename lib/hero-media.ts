@@ -12,7 +12,8 @@ export const HERO_VIDEO_CANDIDATES = HERO_VIDEO_EXTENSIONS.map(
 export const HERO_FALLBACK_IMAGE = HOME_IMAGES.competitionVehicle;
 
 export function getVideoMimeType(src: string): string {
-  if (src.endsWith(".webm")) return "video/webm";
-  if (src.endsWith(".mov")) return "video/quicktime";
+  const path = src.split("?")[0]?.toLowerCase() ?? "";
+  if (path.endsWith(".webm")) return "video/webm";
+  if (path.endsWith(".mov")) return "video/quicktime";
   return "video/mp4";
 }

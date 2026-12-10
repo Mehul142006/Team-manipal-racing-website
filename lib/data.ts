@@ -34,11 +34,6 @@ export const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
-export const MEDIA_NAV_ITEMS = [
-  { label: "Photos", href: "/media/photos" },
-  { label: "Research & Development", href: "/media/research" },
-] as const;
-
 export const VISION =
   "To lead in the design and development of high-performance electric off-road vehicles by driving innovation, sustainability, and real-world engineering excellence.";
 
@@ -382,9 +377,7 @@ export const EV_EVOLUTION = [
 ] as const;
 
 export const SPONSORS = [
-  { name: "Virya Electric Powertrains", tier: "title" },
-  { name: "Metamorphosys Technologies", tier: "major" },
-  { name: "ASAP Motorsports", tier: "major" },
+  { name: "KISSsoft", tier: "supporting" },
   { name: "Orscheln", tier: "major" },
   { name: "Hexagon", tier: "major" },
   { name: "Cad and Cart", tier: "technical" },

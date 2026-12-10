@@ -4,8 +4,6 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "research-thumbnails": "node scripts/generate-research-thumbnails.mjs",
-    "prebuild": "npm run research-thumbnails",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

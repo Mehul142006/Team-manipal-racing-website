@@ -133,6 +133,7 @@ export function HeroSectionClient({ heroVideoSrc }: HeroSectionClientProps) {
       {videoChecked && videoSrc ? (
         <div className="absolute inset-0 z-0 overflow-hidden">
           <video
+            key={videoSrc}
             autoPlay
             muted
             loop
