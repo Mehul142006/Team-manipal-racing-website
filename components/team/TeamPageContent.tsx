@@ -47,7 +47,6 @@ export function TeamPageContent({ teamPhotoSrc, structurePhotoSrc }: TeamPageCon
       )}
 
       <SectionAtmosphere
-        watermark="PEOPLE"
         backgroundSrc={teamPhotoSrc ?? undefined}
         backgroundOpacity={0.07}
         className="pb-12 sm:pb-16"
@@ -70,7 +69,6 @@ export function TeamPageContent({ teamPhotoSrc, structurePhotoSrc }: TeamPageCon
       </SectionAtmosphere>
 
       <SectionAtmosphere
-        watermark="PEOPLE"
         backgroundSrc={teamPhotoSrc ?? undefined}
         backgroundOpacity={0.05}
         className="pb-24 sm:pb-32"

@@ -13,7 +13,7 @@ export function SponsorsPreview({ sponsors }: SponsorsPreviewProps) {
   return (
     <section className="home-section relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading eyebrow="Partners" title="Our Sponsors" compact />
+        <SectionHeading eyebrow="Partners" title="Present Sponsors" compact />
       </div>
       <SponsorCarousel sponsors={sponsors} fast />
       <div className="mt-6 text-center">

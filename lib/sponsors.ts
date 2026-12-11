@@ -29,8 +29,12 @@ export function isSponsorSectionAsset(filename: string): boolean {
 
 /** Display names for logo files where the filename casing differs from the official sponsor name. */
 export const SPONSOR_DISPLAY_NAME_BY_FILE: Record<string, string> = {
-  "AUTOSMITH ADVANCED AUTOMOBILE DETAILING.jpeg": "Autosmith Advanced Automobile Detailing",
-  "OUTLOOK INTERIOR PVT. LTD..jpeg": "Outlook Interior Pvt. Ltd.",
+  "AUTOSMITH ADVANCED AUTOMOBILE DETAILING.jpeg": "Autosmith",
+  "OUTLOOK INTERIOR PVT. LTD..jpeg": "Outlook Interior",
+  "NAV captial.jpeg": "NAV",
+  "TE Connectivity.png": "TE Connectivity",
+  "solidworks.png": "SOLIDWORKS",
+  "virya.jpg": "Virya",
 };
 
 export function sponsorDisplayNameForFile(filename: string): string {

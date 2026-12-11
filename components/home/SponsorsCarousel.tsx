@@ -11,7 +11,7 @@ export function SponsorsCarousel() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Partners"
-          title="Our Sponsors"
+          title="Present Sponsors"
           description="Powered by industry leaders who invest in the next generation of motorsport engineers."
         />
       </div>

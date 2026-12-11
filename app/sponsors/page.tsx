@@ -12,7 +12,7 @@ export default function SponsorsPage() {
     <>
       <PageHero
         eyebrow="Partners"
-        title="Our Sponsors"
+        title="Present Sponsors"
         description="Team Manipal Racing Electric is powered by partners who believe in student engineering. Their support fuels our workshop, our competition program, and our pursuit of excellence at E-BAJA SAE India."
       />
 
