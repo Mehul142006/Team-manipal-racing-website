@@ -86,19 +86,31 @@ function findByKeywordInDir(dir: string, urlPrefix: string, keywords: readonly s
   return null;
 }
 
+function cacheBustReplacedPhoto(slug: SubsystemSlug, urlPath: string): string {
+  if (slug !== "data-acquisition" && slug !== "electric-powertrain") return urlPath;
+
+  const pathname = urlPath.split("?")[0] ?? urlPath;
+  const filename = decodeURIComponent(pathname.replace(/^\/photo\//, ""));
+  const filePath = path.join(PHOTO_DIR, filename);
+  if (!fs.existsSync(filePath)) return urlPath;
+
+  const stat = fs.statSync(filePath);
+  return `${pathname}?v=${Math.round(stat.mtimeMs)}-${stat.size}`;
+}
+
 function resolveSubsystemPhoto(slug: SubsystemSlug): string {
   const candidates = SUBSYSTEM_PHOTO_CANDIDATES[slug];
 
   for (const basename of candidates) {
     const resolved = resolveBasenameInDir(PHOTO_DIR, "/photo", basename);
-    if (resolved) return resolved;
+    if (resolved) return cacheBustReplacedPhoto(slug, resolved);
   }
 
   const keywordMatch = findByKeywordInDir(PHOTO_DIR, "/photo", candidates);
-  if (keywordMatch) return keywordMatch;
+  if (keywordMatch) return cacheBustReplacedPhoto(slug, keywordMatch);
 
   const fallback = SUBSYSTEMS.find((sub) => sub.slug === slug)?.image ?? `/photo/${slug}.jpg`;
-  return fallback;
+  return cacheBustReplacedPhoto(slug, fallback);
 }
 
 export type SubsystemPhotos = Record<SubsystemSlug, string>;
@@ -115,7 +127,8 @@ export function verifySubsystemPhotos(): SubsystemPhotos {
 
   for (const sub of SUBSYSTEMS) {
     const src = photos[sub.slug];
-    const filePath = path.join(process.cwd(), "public", src.replace(/^\//, "").replace("/", path.sep));
+    const publicPath = (src.split("?")[0] ?? src).replace(/^\//, "");
+    const filePath = path.join(process.cwd(), "public", publicPath);
 
     if (!fs.existsSync(filePath)) {
       console.warn(`[subsystem-photos] missing file for ${sub.slug}: ${src}`);
